@@ -1,11 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-website", // 确保与 Cloudflare 控制台中的 Worker 名称完全一致
   "main": ".open-next/worker.js",
-  "name": "my-website",
   "compatibility_date": "2024-12-30",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
-  }
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "my-website" // 这里的 service 必须和上面的 name 相同
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      // 注意：id 字段可以先留空，如果 Cloudflare 构建时报错提示需要 KV，再按下方步骤创建
+    }
+  ]
 }
