@@ -11,3 +11,4 @@ export const metrics = [
 export type Metric = (typeof metrics)[number]["key"];
 export type Counts = Record<Metric, number | null>;
 export type BilibiliStats = { counts: Counts; checkedAt: number };
+

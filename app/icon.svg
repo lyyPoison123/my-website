@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="毒某人Poison">
+  <rect width="32" height="32" fill="#141218"/>
+  <rect x="3.5" y="3.5" width="25" height="25" fill="#2b1d2b" stroke="#865873"/>
+  <g fill="#e998c0">
+    <rect x="10" y="15" width="3" height="10" transform="skewX(-16)" />
+    <rect x="16" y="10" width="3" height="15" transform="skewX(-16)" />
+    <rect x="22" y="13" width="3" height="12" transform="skewX(-16)" />
+  </g>
+</svg>

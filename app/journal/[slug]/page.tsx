@@ -44,9 +44,12 @@ export default async function JournalPage({ params }: JournalPageProps) {
   return (
     <div className="site-shell">
       <main className="journal-article frame">
-        <Link className="journal-article-back" href="/#journal">
-          <span aria-hidden="true">←</span> 返回技术日志
-        </Link>
+        <div className="journal-top">
+          <Link className="journal-article-back" href="/#journal">
+            <span aria-hidden="true">←</span> 返回技术日志
+          </Link>
+          <span className="journal-top-label" lang="ru">ЖУРНАЛ / JOURNAL</span>
+        </div>
         <article aria-labelledby="journal-article-title">
           <header className="journal-article-header">
             <p className="journal-article-category">{entry.category}</p>
@@ -62,3 +65,4 @@ export default async function JournalPage({ params }: JournalPageProps) {
     </div>
   );
 }
+

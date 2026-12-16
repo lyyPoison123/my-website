@@ -71,16 +71,31 @@ export default function Home() {
         </a>
 
         <nav className="nav" aria-label="主导航" lang="en">
-          <a href="#projects">Projects</a>
-          <a href="#profile">Profile</a>
-          <a href="#journal">Journal</a>
-          <a href="#contact">Contact <span aria-hidden="true">↘</span></a>
+          <a href="#projects"><i aria-hidden="true">01</i>Projects</a>
+          <a href="#profile"><i aria-hidden="true">02</i>Profile</a>
+          <a href="#journal"><i aria-hidden="true">03</i>Journal</a>
+          <a href="#contact"><i aria-hidden="true">04</i>Contact <span aria-hidden="true">↘</span></a>
         </nav>
       </header>
 
+      <div className="ticker frame" aria-hidden="true">
+        <span className="ticker-live"><i />RECEIVING · 接收中</span>
+        <span className="meter">
+          <i /><i /><i /><i /><i /><i /><i /><i /><i />
+        </span>
+        <span className="ticker-coord">68°58′N / 33°05′E</span>
+        <span className="ticker-label" lang="ru">ПОЛЯРНАЯ СТАНЦИЯ</span>
+      </div>
+
       <main id="main-content">
         <section className="hero frame" aria-labelledby="home-title">
-          <div className="hero-copy">
+          <div className="hero-copy rise">
+            <p className="hero-kicker">
+              <b>01</b>
+              <span>个人档案</span>
+              <i aria-hidden="true" />
+              <span>计算机视觉 · 学生 · B 站主播</span>
+            </p>
             <h1 id="home-title" lang="en">
               <span>Building</span>
               <em>useful</em>
@@ -99,7 +114,11 @@ export default function Home() {
             </div>
           </div>
 
-          <figure className="hero-illustration">
+          <figure className="hero-illustration rise rise-2">
+            <div className="hero-plate-head">
+              <span>图版 <b>01</b></span>
+              <span>POLAR STATION / 雪夜</span>
+            </div>
             <div className="hero-picture">
               <Image
                 src="/polar-shortwave.webp"
@@ -110,9 +129,10 @@ export default function Home() {
                 unoptimized
               />
               <span className="hero-snow" aria-hidden="true" />
+              <span className="hero-side" aria-hidden="true">ПОЛЯРНАЯ СТАНЦИЯ · ЗИМА · 2.4 MW</span>
             </div>
             <figcaption>
-              <span>极夜短波站</span>
+              <span>极夜短波站 · 天线与雪</span>
               <span className="signal-crest" aria-hidden="true">
                 <i /><i /><i /><i /><i /><i /><i />
               </span>
@@ -122,13 +142,15 @@ export default function Home() {
 
         <section className="section projects-section frame" id="projects" aria-labelledby="projects-title">
           <div className="section-heading">
+            <span className="section-index">01</span>
             <h2 id="projects-title">项目与实验</h2>
-            <span className="section-label" lang="ru">ПРОЕКТЫ</span>
+            <span className="section-label" lang="ru">ПРОЕКТЫ / PROJECTS</span>
           </div>
 
           <div className="project-list">
             {projects.map((project) => (
               <article className="project-card" key={project.number}>
+                <span className="project-index" aria-hidden="true">{project.number}</span>
                 <div className="project-meta">
                   <p className="project-type" lang="en">{project.type}</p>
                   <span className="project-status">
@@ -154,6 +176,7 @@ export default function Home() {
         <div className="archive-grid frame">
           <section className="section profile-section" id="profile" aria-labelledby="profile-title">
             <div className="section-heading">
+              <span className="section-index">02</span>
               <h2 id="profile-title">关于我</h2>
               <span className="section-label" lang="ru">ПРОФИЛЬ</span>
             </div>
@@ -177,13 +200,17 @@ export default function Home() {
 
           <section className="section journal-section" id="journal" aria-labelledby="journal-title">
             <div className="section-heading">
+              <span className="section-index">03</span>
               <h2 id="journal-title">技术日志</h2>
               <span className="section-label" lang="ru">ЖУРНАЛ</span>
             </div>
             <ul className="journal-list" role="list">
-              {journalEntries.map((entry) => (
+              {journalEntries.map((entry, index) => (
                 <li className="journal-entry" key={entry.slug}>
                   <Link className="journal-link" href={`/journal/${entry.slug}`}>
+                    <span className="journal-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                     <span className="journal-category">{entry.category}</span>
                     <strong>{entry.title}</strong>
                     <span className="journal-arrow" aria-hidden="true">↗</span>
@@ -195,6 +222,10 @@ export default function Home() {
         </div>
 
         <section className="contact-section frame" id="contact" aria-labelledby="contact-title">
+          <div className="contact-top">
+            <span>04 / CONTACT</span>
+            <span>OPEN CHANNEL · 线上常驻</span>
+          </div>
           <h2 className="contact-title gradient-text" id="contact-title" lang="en">
             Send Me a <em>Signal</em>
           </h2>
@@ -202,11 +233,14 @@ export default function Home() {
           <a className="contact-email" href={`mailto:${publicEmail}`}>
             {publicEmail}<span aria-hidden="true">↗</span>
           </a>
+          <p className="contact-note">EMAIL · 回复不一定及时</p>
+          <span className="contact-mark" aria-hidden="true">СИГНАЛ</span>
         </section>
       </main>
 
       <footer className="footer frame">
         <span lang="en">Personal Archive / © 2026</span>
+        <span className="footer-station" lang="ru">ЛИЧНЫЙ АРХИВ · 极夜短波站</span>
         <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
       </footer>
     </div>

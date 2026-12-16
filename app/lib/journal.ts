@@ -26,3 +26,4 @@ export function getJournalEntry(slug: string) {
 
   return { ...entry, markdown: journalMarkdown[entry.slug] };
 }
+
