@@ -21,7 +21,7 @@ const projects = [
     type: "COMPUTER VISION",
     title: "Object Detection Lab",
     description:
-      "记录我在 YOLO、数据集设计和机器视觉方面的实验过程，整理每一次训练与复盘。",
+      "平时折腾 YOLO、理数据集、调参跑训练的记录，踩过的坑和复盘都会随手记下来。",
     status: "进行中",
     tags: ["Python", "CUDA", "YOLO"],
   },
@@ -29,7 +29,7 @@ const projects = [
     number: "02",
     type: "SYSTEMS",
     title: "Linux Field Notes",
-    description: "整理命令行、远程训练机和 Linux 环境配置的实践笔记。",
+    description: "常用命令、连远程服务器和配 Linux 环境的备忘，省得下次重装又到处翻教程。",
     status: "整理中",
     tags: ["Linux", "SSH", "CLI"],
   },
@@ -37,7 +37,7 @@ const projects = [
     number: "03",
     type: "WEB / DESIGN",
     title: "Personal Archive",
-    description: "从 npm 报错到极夜短波站，我把 Obsidian 笔记和 B 站创作数据放进了自己的主页。",
+    description: "也就是你现在看到的这个站。从配环境报错一路折腾到现在，顺手把 Obsidian 笔记和 B 站数据也接了进来。",
     status: "持续更新",
     href: "/projects/personal-archive",
     tags: ["Next.js", "TypeScript", "CSS"],
@@ -92,7 +92,7 @@ export default function Home() {
           <div className="hero-copy rise">
             <p className="hero-kicker">
               <b>01</b>
-              <span>个人档案</span>
+              <span>个人主页</span>
               <i aria-hidden="true" />
               <span>计算机视觉 · 学生 · B 站主播</span>
             </p>
@@ -102,14 +102,14 @@ export default function Home() {
               <span>things.</span>
             </h1>
             <p className="hero-intro">
-              我是一名计算机专业学生，正在学习计算机视觉。这里收录我的项目、实验和技术笔记。
+              你好，我是毒某人Poison，计算机在读，目前在学计算机视觉。这里平时用来放自己折腾的项目和随手记的笔记。
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
-                浏览项目 <span aria-hidden="true">↘</span>
+                看看项目 <span aria-hidden="true">↘</span>
               </a>
               <a className="button button-secondary" href="#journal">
-                查看日志 <span aria-hidden="true">↘</span>
+                翻翻笔记 <span aria-hidden="true">↘</span>
               </a>
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function Home() {
         <section className="section projects-section frame" id="projects" aria-labelledby="projects-title">
           <div className="section-heading">
             <span className="section-index">01</span>
-            <h2 id="projects-title">项目与实验</h2>
+            <h2 id="projects-title">项目记录</h2>
             <span className="section-label" lang="ru">ПРОЕКТЫ / PROJECTS</span>
           </div>
 
@@ -162,7 +162,7 @@ export default function Home() {
                 <p className="project-description">{project.description}</p>
                 {project.href && (
                   <Link className="project-story-link" href={project.href}>
-                    阅读开发经历 <span aria-hidden="true">↗</span>
+                    看看怎么搭的 <span aria-hidden="true">↗</span>
                   </Link>
                 )}
                 <ul className="tag-row" aria-label="技术栈">
@@ -182,12 +182,12 @@ export default function Home() {
             </div>
             <p className="profile-name"><PoisonWordmark /></p>
             <p className="profile-statement">
-              我是计算机专业学生，也是一名兼职自媒体主播。在这里写技术笔记，在 B 站做直播。
+              平时一边读书写代码，一边在 B 站兼职做直播。写这个站没什么宏大目标，就是想有个自己的地方，把学过的东西和正在做的事留个档。
             </p>
             <dl className="profile-data">
-              <div><dt>学习方向</dt><dd>计算机视觉</dd></div>
+              <div><dt>目前在学</dt><dd>计算机视觉</dd></div>
               <div className="practice-data">
-                <dt>实践领域</dt>
+                <dt>平时接触</dt>
                 <dd>
                   <ul className="practice-list" role="list">
                     {practiceAreas.map((area) => <li key={area}>{area}</li>)}
@@ -201,7 +201,7 @@ export default function Home() {
           <section className="section journal-section" id="journal" aria-labelledby="journal-title">
             <div className="section-heading">
               <span className="section-index">03</span>
-              <h2 id="journal-title">技术日志</h2>
+              <h2 id="journal-title">学习笔记</h2>
               <span className="section-label" lang="ru">ЖУРНАЛ</span>
             </div>
             <ul className="journal-list" role="list">
@@ -224,16 +224,16 @@ export default function Home() {
         <section className="contact-section frame" id="contact" aria-labelledby="contact-title">
           <div className="contact-top">
             <span>04 / CONTACT</span>
-            <span>OPEN CHANNEL · 线上常驻</span>
+            <span>OPEN CHANNEL · 随时来信</span>
           </div>
           <h2 className="contact-title gradient-text" id="contact-title" lang="en">
             Send Me a <em>Signal</em>
           </h2>
-          <p>如果你有有趣的问题、合作想法，或者只是想聊聊技术，欢迎联系我。</p>
+          <p>不管是交流技术、聊合作，还是单纯路过想说两句，直接发邮件就行。</p>
           <a className="contact-email" href={`mailto:${publicEmail}`}>
             {publicEmail}<span aria-hidden="true">↗</span>
           </a>
-          <p className="contact-note">EMAIL · 回复不一定及时</p>
+          <p className="contact-note">EMAIL · 看到就会回，不一定秒回</p>
           <span className="contact-mark" aria-hidden="true">СИГНАЛ</span>
         </section>
       </main>

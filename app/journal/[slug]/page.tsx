@@ -31,7 +31,7 @@ export async function generateMetadata({
 
   return {
     title: `${entry.title} | 毒某人Poison`,
-    description: `毒某人Poison 的${entry.category}技术笔记。`,
+    description: `毒某人Poison 的${entry.category}笔记。`,
   };
 }
 
@@ -46,7 +46,7 @@ export default async function JournalPage({ params }: JournalPageProps) {
       <main className="journal-article frame">
         <div className="journal-top">
           <Link className="journal-article-back" href="/#journal">
-            <span aria-hidden="true">←</span> 返回技术日志
+            <span aria-hidden="true">←</span> 返回学习笔记
           </Link>
           <span className="journal-top-label" lang="ru">ЖУРНАЛ / JOURNAL</span>
         </div>

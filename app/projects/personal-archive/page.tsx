@@ -4,8 +4,8 @@ import Link from "next/link";
 import styles from "./story.module.css";
 
 export const metadata: Metadata = {
-  title: "从一行报错到极夜短波站 | 毒某人Poison",
-  description: "我的个人网站开发经历。用 Next.js 搭好第一版，画出雪夜里的电台，接入 Obsidian 笔记和 B 站创作数据。",
+  title: "从 npm 报错到搭完这个站 | 毒某人Poison",
+  description: "记一下自己搭个人主页的过程：从配环境报错起步，定下雪夜电台的风格，再把 Obsidian 笔记和 B 站数据接进来。",
 };
 
 export default function PersonalArchive() {
@@ -13,44 +13,44 @@ export default function PersonalArchive() {
     <div className="site-shell">
       <main className={`frame ${styles.story}`}>
         <nav className={styles.nav} aria-label="项目导航">
-          <Link href="/#projects">← 返回项目与实验</Link>
+          <Link href="/#projects">← 返回项目记录</Link>
           <span lang="en">WEB / DESIGN</span>
         </nav>
         <article>
           <header className={styles.header}>
             <p lang="en">Personal <em>Archive</em></p>
-            <h1>从一行报错到极夜短波站</h1>
-            <p className={styles.byline}>毒某人Poison　/　个人网站开发经历</p>
+            <h1>从 npm 报错到搭完这个站</h1>
+            <p className={styles.byline}>毒某人Poison　/　建站随记</p>
           </header>
 
           <p className={styles.lead}>
-            我一直觉得，学计算机总得试一次搭自己的网页。最初的理由很简单，能在浏览器里敲下一个地址，看到一整页由自己决定的东西，光想想就很酷。
+            学计算机的多少都有点想折腾个人主页的念头。原因也没多复杂，就是想在浏览器里敲个网址，打开的是一整页完全按自己想法来的东西，顺便把平时零散的笔记有个地方放。
           </p>
 
           <section>
-            <h2>第一行代码之前，先认识了 EPERM</h2>
+            <h2>还没开始写代码，先被 npm 权限拦住了</h2>
             <p>
-              第一次运行 <code>create-next-app</code>，终端刷出长长一串红字。开头的 <code>FetchError</code> 让我以为是下载失败。再往下看，连错误日志都没能写进去，两处报错指向了同一个缓存目录。
+              刚开始跑 <code>create-next-app</code> 就直接报错了，终端一片红。最前面写着 <code>FetchError</code>，一开始还以为是网不好，翻到下面才发现连错误日志都没写进去——问题出在同一个缓存目录上。
             </p>
             <p>
-              npm 把缓存放在了 Windows 的 <code>Program Files</code> 下面，当前用户写不进去。后来给这个项目安装 Markdown 依赖时，我用 <code>--cache</code> 把缓存指向可写的临时目录，安装就通过了。现在再遇到这种报错，我会先找出失败的那一步究竟在读写哪个文件。
-            </p>
-          </section>
-
-          <section>
-            <h2>我想放大导航，差点丢了 <em lang="en">useful</em></h2>
-            <p>
-              第一版主页有几处小字读起来很费劲。调整字号时，标题里我最喜欢的那个斜体单词也跟着变了。把它换回来之后，我才看清楚，夹在两行粗体大写字母之间的这一笔，决定了整个首屏的节奏。
-            </p>
-            <p>
-              现在标题的两行大写字用 Barlow Condensed，中间的 <em lang="en">useful</em> 单独用 Georgia 斜体。导航和按钮可以独立放大，正文用思源黑体的简体中文版 Noto Sans SC。写技术笔记时，我还是习惯用中文把事情讲清楚。
+              查了一下，是 npm 默认把缓存放到了 Windows 的 <code>Program Files</code> 里，当前账号压根没写入权限。后来装 Markdown 依赖的时候，直接加了个 <code>--cache</code> 参数指到有权限的临时目录，立马就过了。折腾完这回也算长了个记性，以后遇到莫名其妙的报错，先看它到底卡在读写哪个路径。
             </p>
           </section>
 
           <section>
-            <h2>把天线放进一场雪里</h2>
+            <h2>改个导航字号，差点把标题的 <em lang="en">useful</em> 改没了</h2>
             <p>
-              我喜欢《Z.A.T.O.》里的冬天。翻看原画集和场景图时，我留意到蓝灰色的板楼、积雪压低的天际线，还有封面上像信号干扰一样的紫红波纹。它们给了首页右侧那座电台一个具体的地点。
+              第一版跑起来之后，导航和几处小字看着实在太费眼，我就顺手把字号往回调大了一点。结果一不留神，连带着把首页大标题里我挺喜欢的那块斜体样式也给冲掉了。好在后来单独拆开调回来了，两行粗体大写夹着中间一个斜体，看着确实顺眼不少。
+            </p>
+            <p>
+              现在标题的两行大写用的是 Barlow Condensed，中间的 <em lang="en">useful</em> 单独留给 Georgia 斜体，导航和按钮的字号各自独立调，正文则是 Noto Sans SC。毕竟平时记笔记还是中文顺手，先把中文看着舒服这件事搞定比较实际。
+            </p>
+          </section>
+
+          <section>
+            <h2>定下雪夜电台的画风</h2>
+            <p>
+              首页右侧这张图，灵感基本来自我很喜欢的《Z.A.T.O.》。翻场景图和原画的时候，特别喜欢那种蓝灰色的老式板楼、大雪天压得很低的天空，还有封面里带点信号干扰感的紫红色波纹，就想着干脆把站里的电台也做成这个调调。
             </p>
             <div className={styles.plates}>
               <figure>
@@ -69,35 +69,35 @@ export default function PersonalArchive() {
               </figure>
             </div>
             <p>
-              暖色初稿里，塔顶发出一圈圈整齐的波纹。新版里我留下了塔灯，把波纹画得断断续续，在楼顶铺了一层雪。极光单独做成透明图层，这样就能调亮夜空，又不盖住塔顶那一点光。
+              最早一版其实是暖色调，塔顶画了一圈圈很规整的电波。改成雪夜版之后，保留了塔顶的灯，把波纹改成了断断续续的感觉，楼顶加了积雪；极光则单独拆了一层透明图叠上去，这样提亮夜空的时候不会把塔灯盖死。
             </p>
           </section>
 
           <section>
-            <h2>用自己的笔记换掉示例文章</h2>
+            <h2>把 Obsidian 里的笔记搬上来</h2>
             <p>
-              首页跑起来后，最让我惦记的是「技术日志」里的三篇示例。平时我已经在 Obsidian 里写了不少东西，于是选了五篇做第一批文章，内容从 Python 列表推导式到 MNIST 手写数字识别。
+              页面架子搭好之后，日志栏里还占着三篇假数据，看着总觉得空落落的。平时我基本都在 Obsidian 里记东西，干脆先挑了五篇现成的搬上来充充数，从 Python 基础到 OpenCV、MNIST 都有。
             </p>
             <p>
-              <Link href="/journal/opencv-image-basics">OpenCV 那篇</Link>里有一张解释双阈值的配图。Obsidian 能认出图片的文件名，换到网页上就得给它一个能访问的地址。我把配图一起带过来，给每篇 Markdown 笔记分配独立网址，再让宽表格在手机上单独横向滚动。
+              搬的时候稍微踩了点小坑：<Link href="/journal/opencv-image-basics">OpenCV 那篇</Link>里插了张讲双阈值的图，在 Obsidian 里直接写文件名就能显示，放到网页里就得改成公开的静态路径。顺手把配图都整理了过来，给每篇 Markdown 配了单独的路由，又给宽表格加了横向滚动，免得在手机上看把页面撑歪。
             </p>
           </section>
 
           <section>
-            <h2>最后，给直播留一个位置</h2>
+            <h2>顺手接上 B 站数据</h2>
             <p>
-              除了做计算机视觉实验，我还在 B 站兼职做主播。把个人空间链接放进简介后，我又想让访客在这里直接看到粉丝数、获赞数和播放量。
+              平时除了写代码做实验，我也在 B 站兼职直播。既然都放了主页链接，就顺便把粉丝数、获赞和播放量也接过来展示一下。
             </p>
             <p>
-              对接时遇到了一个容易忽略的细节。播放量接口报告请求成功，返回的数据却是空的。要是把缺失值直接写成零，访客就会以为所有视频都没人看过。
+              调接口的时候碰到一个挺坑的情况：播放量接口明明返回请求成功，里面的字段却是空的。如果直接按 0 显示，路过的人大概会以为我发的视频一个播放都没有。
             </p>
             <p>
-              所以我让页面每分钟检查一次公开数据。能取到的数字会更新，暂时缺失的保留上次记录，手动填入的数字也会标明来源。写到这里，当初想搭的个人网页终于有了我每天都在做的事。
+              最后改成页面每分钟拉一次公开数据，拿得到的就实时更新，没拿到就先留着上一次的数据，实在取不到就用我手动填的兜底数字，旁边标一下来源。折腾完这一圈，这个站总算不像个空壳模板，有点自己日常的味道了。
             </p>
           </section>
         </article>
         <nav className={styles.nav} aria-label="继续浏览">
-          <Link href="/#journal">读技术日志 ↗</Link>
+          <Link href="/#journal">看看学习笔记 ↗</Link>
           <Link href="/#profile">看我的 B 站数据 ↗</Link>
         </nav>
       </main>
