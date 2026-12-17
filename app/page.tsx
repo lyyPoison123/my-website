@@ -56,7 +56,8 @@ export default function Home() {
           <a href="#projects"><i aria-hidden="true">01</i>Projects</a>
           <a href="#profile"><i aria-hidden="true">02</i>Profile</a>
           <a href="#journal"><i aria-hidden="true">03</i>Journal</a>
-          <a href="#contact"><i aria-hidden="true">04</i>Contact <span aria-hidden="true">↘</span></a>
+          <a href="#myths"><i aria-hidden="true">04</i>Myths</a>
+          <a href="#contact"><i aria-hidden="true">05</i>Contact <span aria-hidden="true">↘</span></a>
         </nav>
       </header>
 
@@ -169,9 +170,27 @@ export default function Home() {
           </section>
         </div>
 
+        <section className="section myths-section frame" id="myths" aria-labelledby="myths-title">
+          <div className="section-heading">
+            <span className="section-index">04</span>
+            <h2 id="myths-title">迷思</h2>
+            <span className="section-label" lang="ru">МЫСЛИ / MYTHS</span>
+          </div>
+          <div className="myths-panel">
+            <div className="myths-copy">
+              <p className="myths-eyebrow" lang="en">PERSONAL FREQUENCY · 个人频率</p>
+              <p>留给日常感悟、零散想法和还没想明白的问题。</p>
+            </div>
+            <Link className="myths-link" href="/myths">
+              <span>进入迷思专栏</span><span aria-hidden="true">↗</span>
+            </Link>
+            <span className="myths-signal" aria-hidden="true">✳</span>
+          </div>
+        </section>
+
         <section className="contact-section frame" id="contact" aria-labelledby="contact-title">
           <div className="contact-top">
-            <span>04 / CONTACT</span>
+            <span>05 / CONTACT</span>
             <span>OPEN CHANNEL · 随时来信</span>
           </div>
           <h2 className="contact-title gradient-text" id="contact-title" lang="en">

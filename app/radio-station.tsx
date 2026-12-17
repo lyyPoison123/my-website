@@ -12,18 +12,18 @@ const stations = [
     alt: "像素画中，弯月与青绿色极光照亮雪地，粉色电波从塔顶向两边传开，机房的窗户透出暖光。",
   },
   {
-    name: "雪夜短波站",
-    scene: "snow",
+    name: "泰加林中继站",
+    scene: "pixel",
     frequency: "9.650",
-    image: "/polar-shortwave.webp",
-    alt: "雪夜里的短波电台，青绿色极光划过塔顶，紫红色电波在住宅楼上方扩散。",
+    image: "/taiga-relay.png",
+    alt: "泰加林雪原中的像素风气象中继站，铁塔向青绿色极光发射无线电波，远处林木与山脉被雪覆盖。",
   },
   {
-    name: "黄昏广播站",
-    scene: "sunset",
+    name: "白海岸灯塔台",
+    scene: "pixel",
     frequency: "11.850",
-    image: "/shortwave-station.webp",
-    alt: "橙红色暮光下的天线与群山，金色电波从塔尖向外扩散。",
+    image: "/white-sea-lighthouse.png",
+    alt: "白海岸边的像素风灯塔电台，红白灯塔旁的天线向雪夜与海湾发出青粉色电波。",
   },
 ];
 
@@ -103,7 +103,7 @@ export default function RadioStation({ children }: { children: ReactNode }) {
               unoptimized
             />
             <span className="hero-crt" aria-hidden="true" />
-            {station.scene !== "sunset" && <span className="hero-snow" aria-hidden="true" />}
+            <span className="hero-snow" aria-hidden="true" />
             <span key={number} className="tuning-sweep" aria-hidden="true" />
           </div>
           <figcaption className="receiver-strip">
