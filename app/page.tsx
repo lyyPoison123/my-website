@@ -1,7 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import BilibiliStatsPanel from "./bilibili-stats";
 import { journalEntries } from "./lib/journal";
+import RadioStation from "./radio-station";
+import { Brand, PoisonWordmark } from "./site-header";
 
 const publicEmail = "3320723743@qq.com";
 
@@ -44,32 +45,13 @@ const projects = [
   },
 ];
 
-function PoisonWordmark() {
-  return (
-    <span className="poison-wordmark gradient-text">
-      毒某人<em lang="en">Poison</em>
-    </span>
-  );
-}
-
 export default function Home() {
   return (
     <div className="site-shell" id="top">
       <a className="skip-link" href="#main-content">跳到正文</a>
 
       <header className="site-header frame">
-        <a className="brand" href="#top" aria-label="毒某人Poison 个人档案首页">
-          <span className="brand-mark" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="brand-copy">
-            <strong><PoisonWordmark /></strong>
-            <small lang="ru">ЛИЧНЫЙ АРХИВ</small>
-          </span>
-        </a>
-
+        <Brand href="#top" />
         <nav className="nav" aria-label="主导航" lang="en">
           <a href="#projects"><i aria-hidden="true">01</i>Projects</a>
           <a href="#profile"><i aria-hidden="true">02</i>Profile</a>
@@ -78,17 +60,8 @@ export default function Home() {
         </nav>
       </header>
 
-      <div className="ticker frame" aria-hidden="true">
-        <span className="ticker-live"><i />RECEIVING · 接收中</span>
-        <span className="meter">
-          <i /><i /><i /><i /><i /><i /><i /><i /><i />
-        </span>
-        <span className="ticker-coord">68°58′N / 33°05′E</span>
-        <span className="ticker-label" lang="ru">ПОЛЯРНАЯ СТАНЦИЯ</span>
-      </div>
-
       <main id="main-content">
-        <section className="hero frame" aria-labelledby="home-title">
+        <RadioStation>
           <div className="hero-copy rise">
             <p className="hero-kicker">
               <b>01</b>
@@ -113,32 +86,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-
-          <figure className="hero-illustration rise rise-2">
-            <div className="hero-plate-head">
-              <span>图版 <b>01</b></span>
-              <span>POLAR STATION / 雪夜</span>
-            </div>
-            <div className="hero-picture">
-              <Image
-                src="/polar-shortwave.webp"
-                alt="雪夜的短波电台，青绿色极光划过塔顶，紫红色电波在雪中的住宅楼上方扩散。"
-                width={1200}
-                height={1180}
-                loading="eager"
-                unoptimized
-              />
-              <span className="hero-snow" aria-hidden="true" />
-              <span className="hero-side" aria-hidden="true">ПОЛЯРНАЯ СТАНЦИЯ · ЗИМА · 2.4 MW</span>
-            </div>
-            <figcaption>
-              <span>极夜短波站 · 天线与雪</span>
-              <span className="signal-crest" aria-hidden="true">
-                <i /><i /><i /><i /><i /><i /><i />
-              </span>
-            </figcaption>
-          </figure>
-        </section>
+        </RadioStation>
 
         <section className="section projects-section frame" id="projects" aria-labelledby="projects-title">
           <div className="section-heading">

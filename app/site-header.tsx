@@ -1,24 +1,30 @@
 import Link from "next/link";
 
-export function Brand() {
+export function PoisonWordmark() {
   return (
-    <Link className="brand" href="/" aria-label="毒某人Poison 个人档案首页">
+    <span className="poison-wordmark gradient-text">
+      毒某人<em lang="en">Poison</em>
+    </span>
+  );
+}
+
+export function Brand({ href = "/" }: { href?: string }) {
+  return (
+    <Link className="brand" href={href} aria-label="毒某人Poison 个人档案首页">
       <span className="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 22 22" fill="none" focusable="false">
+        <svg viewBox="0 0 24 24" fill="none" shapeRendering="crispEdges" focusable="false">
           <g fill="currentColor">
-            <rect x="2" y="13" width="2" height="6" />
-            <rect x="6.5" y="10" width="2" height="9" />
-            <rect x="11" y="6.5" width="2" height="12.5" />
-            <rect x="15.5" y="3" width="2" height="16" />
+            <rect x="2" y="16" width="3" height="4" />
+            <rect x="7" y="12" width="3" height="8" />
+            <rect x="12" y="8" width="3" height="12" />
+            <rect x="17" y="4" width="3" height="16" />
+            <rect x="18" y="1" width="2" height="2" />
           </g>
-          <circle cx="16.5" cy="1.7" r="1.4" fill="currentColor" />
         </svg>
       </span>
       <span className="brand-copy">
-        <span className="brand-name">
-          毒某人<em lang="en">Poison</em>
-        </span>
-        <span className="brand-sub" lang="ru">ЛИЧНЫЙ АРХИВ</span>
+        <strong><PoisonWordmark /></strong>
+        <small lang="ru">ЛИЧНЫЙ АРХИВ</small>
       </span>
     </Link>
   );
@@ -30,7 +36,7 @@ type SiteHeaderProps = {
 
 export default function SiteHeader({ back }: SiteHeaderProps) {
   return (
-    <header className="masthead frame">
+    <header className="site-header frame">
       <Brand />
       {back ? (
         <nav className="nav" aria-label="返回导航">
