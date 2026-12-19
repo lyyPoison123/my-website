@@ -2,6 +2,7 @@ import Link from "next/link";
 import BilibiliStatsPanel from "./bilibili-stats";
 import { journalEntries } from "./lib/journal";
 import RadioStation from "./radio-station";
+import RadioPlayer from "./radio-player";
 import { Brand, PoisonWordmark } from "./site-header";
 
 const publicEmail = "3320723743@qq.com";
@@ -85,9 +86,14 @@ export default function Home() {
               <a className="button button-secondary" href="#journal">
                 翻翻笔记 <span aria-hidden="true">↘</span>
               </a>
+              <a className="button button-secondary" href="#radio">
+                私藏电波 <span aria-hidden="true">↘</span>
+              </a>
             </div>
           </div>
         </RadioStation>
+
+        <RadioPlayer />
 
         <section className="section projects-section frame" id="projects" aria-labelledby="projects-title">
           <div className="section-heading">

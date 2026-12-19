@@ -20,6 +20,8 @@
 # opennext / cloudflare
 /.open-next/
 /.wrangler/
+/.radio-data/
+.dev.vars*
 
 # production
 /build
